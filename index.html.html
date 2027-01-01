@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>6 Игр для двоих Онлайн ❤️</title>
+<script src="https://telegram.org"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#09090f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;height:100dvh;width:100vw;overflow:hidden;user-select:none}
+.sc{position:fixed;inset:0;display:none;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));overflow-y:auto}
+.sc.on{display:flex}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:36px}
+.bk{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;padding:7px 13px;border-radius:12px;font-size:14px;cursor:pointer}
+.bg{background:rgba(255,77,121,.15);border:1px solid rgba(255,77,121,.35);color:#ff85a2;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.sb{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#a1a1aa;background:#13131d;border:1px solid #232334;padding:8px 14px;border-radius:14px;margin-bottom:10px}
+.dl{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158}
+h1{font-size:23px;font-weight:700;text-align:center;margin:4px 0;background:linear-gradient(135deg,#fff,#ff85a2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#8e8e93;font-size:13px;margin-bottom:14px}
+.bx{background:#14141f;border:1px solid #262636;border-radius:18px;padding:15px;margin-bottom:12px}
+.inp{width:100%;padding:13px;border-radius:13px;border:1px solid #2e2e42;background:#0d0d14;color:#fff;font-size:16px;outline:none;margin-bottom:10px;text-align:center}
+.btn{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#ff4d79,#ff2a5f);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.sbtn{width:100%;padding:13px;border-radius:14px;border:1px solid #2e2e42;background:#181826;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.cd{font-size:36px;font-weight:800;letter-spacing:6px;text-align:center;color:#ffd670;margin:10px 0}
+.ml{display:flex;flex-direction:column;gap:9px;margin:auto 0}
+.mc{background:#151520;border:1px solid #262636;border-radius:15px;padding:13px 15px;cursor:pointer}
+.mt{font-size:16px;font-weight:600;margin-bottom:3px}
+.md{font-size:12px;color:#a1a1aa;line-height:1.3}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:auto 0}
+.cb{background:#151520;border:1px solid #282838;border-radius:15px;padding:15px 10px;text-align:center;cursor:pointer}
+.ca{flex:1;display:flex;align-items:center;justify-content:center;perspective:1000px;margin:8px 0}
+.fc{width:100%;max-width:340px;height:300px;position:relative;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}
+.fc.fl{transform:rotateY(180deg)}
+.cf{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.c1{background:linear-gradient(145deg,#1d1426,#12121c);border:1px solid rgba(255,77,121,.35)}
+.c2{background:linear-gradient(145deg,#1c1c2b,#14141f);border:1px solid rgba(255,214,112,.35);transform:rotateY(180deg)}
+.bb{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.bq{font-size:20px;line-height:1.4;font-weight:600;margin-bottom:22px}
+.bs{display:flex;flex-direction:column;gap:9px;width:100%;max-width:320px}
+.ch{padding:14px;border-radius:14px;background:#161622;border:1px solid #2c2c3e;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.ch.pk{background:#ff4d79;border-color:#ff4d79}
+.op{padding:12px 14px;border-radius:13px;background:#161622;border:1px solid #2c2c3e;color:#fff;font-size:14px;text-align:left;cursor:pointer}
+.op.ok{background:rgba(48,209,88,.22);border-color:#30d158;color:#70ff94}
+.op.bd{background:rgba(255,69,58,.22);border-color:#ff453a;color:#ff8a84}
+.rb{margin:auto 0;text-align:center;background:#14141f;border:1px solid #28283a;border-radius:22px;padding:22px 16px}
+#cv{flex:1;width:100%;background:#111119;border:1px solid #28283a;border-radius:18px;touch-action:none;margin-bottom:10px}
+.pal{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.clr{width:30px;height:30px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.whl{width:230px;height:230px;border-radius:50%;border:4px solid #ff4d79;background:conic-gradient(#1f152b 0 60deg,#151a2b 60deg 120deg,#2b1522 120deg 180deg,#15262b 180deg 240deg,#262215 240deg 300deg,#1d152b 300deg 360deg);display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 30px rgba(255,77,121,.35);transition:transform 3.2s cubic-bezier(.15,.85,.25,1);margin:14px auto}
+.qrow{display:flex;gap:8px;margin-bottom:14px}
+.qb{flex:1;padding:11px;border-radius:12px;border:1px solid #2e2e42;background:#151520;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.qb.on{background:#ff4d79;border-color:#ff4d79}
+</style>
+</head>
+<body><div id="s-lob" class="sc on">
+<h1>6 Игр для двоих ❤️</h1>
+<p class="sub">играйте с разных телефонов одновременно</p>
+<div class="bx"><input id="nm" class="inp" maxlength="16" placeholder="Введи своё имя"><button class="btn" onclick="mkRoom()">Создать комнату</button></div>
+<div class="bx"><input id="jc" class="inp" type="tel" maxlength="4" placeholder="Код комнаты (4 цифры)"><button class="sbtn" onclick="jnRoom()">Подключиться по коду</button></div>
+<div id="lm" style="text-align:center;color:#ff85a2;font-size:13px;min-height:18px"></div>
+</div>
+<div id="s-wt" class="sc">
+<div class="hd"><button class="bk" onclick="location.reload()">← Отмена</button><span class="bg">Ожидание</span></div>
+<div class="rb"><div style="font-size:40px;margin-bottom:8px">🔗</div><div style="font-size:20px;font-weight:700;color:#ff85a2">Код комнаты</div><div class="cd" id="rct">----</div><p style="font-size:14px;color:#d1d1d6;line-height:1.45">Отправь эти 4 цифры второй половинке. Когда второй игрок введёт код, игра начнётся сразу на обоих телефонах!</p></div>
+</div>
+<div id="s-mn" class="sc">
+<div class="sb"><span class="dl"></span><span id="pn">Вы в одной комнате</span></div>
+<h1>Выбери игру</h1>
+<p class="sub">всё синхронизируется на двух экранах</p>
+<div class="ml">
+<div class="mc" onclick="sGo('s-ct')"><div class="mt">🃏 Карточки по категориям</div><div class="md">200 вопросов в 4 темах + выбор количества</div></div>
+<div class="mc" onclick="sGo('s-td-set')"><div class="mt">🔥 Правда или Действие</div><div class="md">Выбирайте «Правда» или «Действие» по очереди</div></div>
+<div class="mc" onclick="sGo('s-bz-set')"><div class="mt">⚡ Блиц «Кто из нас…»</div><div class="md">Одновременные ответы и проверка совпадения</div></div>
+<div class="mc" onclick="sGo('s-qz-set')"><div class="mt">💘 Тест на совместимость</div><div class="md">Узнайте, насколько одинаково вы мыслите</div></div>
+<div class="mc" onclick="sDraw()"><div class="mt">🎨 Общий холст (Рисуем вдвоём)</div><div class="md">Рисуйте пальцем на одном экране в реальном времени</div></div>
+<div class="mc" onclick="sWheel()"><div class="mt">🔮 Колесо желаний и свиданий</div><div class="md">Крутите рулетку идей для вашего вечера</div></div>
+</div>
+</div>
+<div id="s-ct" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg">Карточки</span></div>
+<h1>Настройка карточек</h1>
+<p class="sub">выбери количество и категорию</p>
+<div class="qrow"><button class="qb on" id="cq10" onclick="setCnt('c',10)">10 шт</button><button class="qb" id="cq25" onclick="setCnt('c',25)">25 шт</button><button class="qb" id="cq200" onclick="setCnt('c',200)">Все (200)</button></div>
+<div class="cts">
+<div class="cb" onclick="sCards('love')"><div style="font-size:26px">💞</div><b>Романтика</b><div style="font-size:11px;color:#8e8e93">50 вопросов</div></div>
+<div class="cb" onclick="sCards('fun')"><div style="font-size:26px">😂</div><b>Весёлые</b><div style="font-size:11px;color:#8e8e93">50 вопросов</div></div>
+<div class="cb" onclick="sCards('deep')"><div style="font-size:26px">🌙</div><b>По душам</b><div style="font-size:11px;color:#8e8e93">50 вопросов</div></div>
+<div class="cb" onclick="sCards('hot')"><div style="font-size:26px">✨</div><b>Секреты</b><div style="font-size:11px;color:#8e8e93">50 вопросов</div></div>
+<div class="cb" style="grid-column:span 2" onclick="sCards('all')"><div style="font-size:26px">🎲</div><b>Микс из всех 200 карточек</b></div>
+</div>
+</div>
+<div id="s-cd" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-ct')">← Темы</button><span class="bg" id="cp">1 / 10</span></div>
+<div class="ca"><div class="fc" id="fc" onclick="sFlip()">
+<div class="cf c1"><span style="font-size:44px;margin-bottom:10px">💌</span><p style="color:#ffb3c6">Нажми, чтобы открыть карточку</p></div>
+<div class="cf c2"><div id="ctg" style="position:absolute;top:16px;font-size:11px;color:#ffd670;font-weight:600">Тема</div><div id="ctx" style="font-size:19px;line-height:1.4">Вопрос</div></div>
+</div></div>
+<button class="btn" onclick="sNext()">Следующая карточка →</button>
+</div>
+<div id="s-td-set" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg">Настройка</span></div>
+<h1>Правда или Действие</h1>
+<p class="sub">сколько раундов сыграем?</p>
+<div class="qrow"><button class="qb on" id="tq10" onclick="setCnt('t',10)">10 раундов</button><button class="qb" id="tq20" onclick="setCnt('t',20)">20 раундов</button><button class="qb" id="tq99" onclick="setCnt('t',99)">Все (36)</button></div>
+<div style="margin:auto 0"><button class="btn" onclick="sTdStart()">Начать игру 🔥</button></div>
+</div>
+<div id="s-td" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg" id="tdp">1 / 10</span></div>
+<div class="bb">
+<div style="font-size:15px;color:#ff85a2;margin-bottom:8px;font-weight:600" id="td-turn">Ход игрока</div>
+<div class="bq" id="td-txt">Выбирайте: Правда или Действие?</div>
+<div class="bs" id="td-btns">
+<button class="ch" onclick="sTdPick('truth')">🤫 Правда</button>
+<button class="ch" onclick="sTdPick('dare')">⚡ Действие</button>
+<button class="ch" onclick="sTdPick('rand')">🎲 Случайно</button>
+</div>
+<button class="btn" id="td-nxt" style="display:none;max-width:320px;margin-top:16px" onclick="sTdNext()">Следующий ход →</button>
+</div>
+</div>
+<div id="s-bz-set" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg">Блиц</span></div>
+<h1>Кто из нас…</h1>
+<p class="sub">выбери количество вопросов</p>
+<div class="qrow"><button class="qb on" id="bq10" onclick="setCnt('b',10)">10 вопросов</button><button class="qb" id="bq15" onclick="setCnt('b',15)">15 вопросов</button><button class="qb" id="bq99" onclick="setCnt('b',99)">Все (24)</button></div>
+<div style="margin:auto 0"><button class="btn" onclick="sBlitz()">Начать блиц ⚡</button></div>
+</div>
+<div id="s-bz" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg" id="bp">1 / 10</span></div>
+<div class="bb" id="bpl"><div class="bq" id="bq">Вопрос</div><div class="bs"><button class="ch" id="bp1" onclick="pBlitz('p1')">1</button><button class="ch" id="bp2" onclick="pBlitz('p2')">2</button><button class="ch" id="bboth" onclick="pBlitz('both')">Оба одинаково ❤️</button></div><div id="bw" style="margin-top:14px;font-size:14px;color:#ffd670;min-height:20px"></div></div>
+<div class="rb" id="brs" style="display:none"><div style="font-size:40px">🔥</div><h2 id="btl" style="color:#ff85a2;margin:8px 0">Итог</h2><p id="bst" style="color:#d1d1d6;margin-bottom:18px"></p><button class="btn" onclick="sGo('s-mn')">В меню</button></div>
+</div>
+<div id="s-qz-set" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg">Тест</span></div>
+<h1>Совместимость</h1>
+<p class="sub">сколько вопросов в тесте?</p>
+<div class="qrow"><button class="qb on" id="qq6" onclick="setCnt('q',6)">6 вопросов</button><button class="qb" id="qq10" onclick="setCnt('q',10)">10 вопросов</button><button class="qb" id="qq99" onclick="setCnt('q',99)">Все (14)</button></div>
+<div style="margin:auto 0"><button class="btn" onclick="sQuiz()">Начать тест 💘</button></div>
+</div>
+<div id="s-qz" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg" id="qp">1 / 6</span></div>
+<div class="bb" id="qpl"><div class="bq" id="qq">Вопрос</div><div class="bs" id="qo"></div><div id="qw" style="margin-top:14px;font-size:14px;color:#ffd670;min-height:20px"></div></div>
+<div class="rb" id="qrs" style="display:none"><div style="font-size:40px">💖</div><h2 id="qtl" style="color:#ff85a2;margin:8px 0">Итог</h2><p id="qst" style="color:#d1d1d6;margin-bottom:18px"></p><button class="btn" onclick="sGo('s-mn')">В меню</button></div>
+</div>
+<div id="s-dr" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><button class="bk" onclick="sClear()">Очистить</button></div>
+<canvas id="cv"></canvas>
+<div class="pal">
+<div class="clr" style="background:#ff4d79" onclick="dCol='#ff4d79'"></div>
+<div class="clr" style="background:#ffd670" onclick="dCol='#ffd670'"></div>
+<div class="clr" style="background:#70d6ff" onclick="dCol='#70d6ff'"></div>
+<div class="clr" style="background:#70ff94" onclick="dCol='#70ff94'"></div>
+<div class="clr" style="background:#ffffff" onclick="dCol='#ffffff'"></div>
+</div>
+</div>
+<div id="s-wh" class="sc">
+<div class="hd"><button class="bk" onclick="sGo('s-mn')">← Меню</button><span class="bg">Рулетка</span></div>
+<div class="bb">
+<div class="whl" id="whl">✨</div>
+<div class="bq" id="wres" style="min-height:60px">Нажми «Крутить», чтобы выбрать идею для двоих!</div>
+<button class="btn" id="wbtn" style="max-width:280px" onclick="sSpin()">Крутить колесо 🎲</button>
+</div>
+</div>
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor('#09090f');if(tg.setBackgroundColor)tg.setBackgroundColor('#09090f');}
+const vib=(t='light')=>{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred(t);else if(navigator.vibrate)navigator.vibrate(20);};
+const show=id=>{document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');if(id==='s-dr')rsCv();};
+let peer=null,conn=null,host=false,myN='',ptN='',rc='';
+const px='cg2027_';
+let cnts={c:10,t:10,b:10,q:6};
+function setCnt(k,v){cnts[k]=v;document.querySelectorAll('[id^="'+k+'q"]').forEach(b=>b.classList.remove('on'));document.getElementById(k+'q'+v).classList.add('on');snd({t:'cnt',k,v});vib();}
+function gName(){const v=document.getElementById('nm').value.trim();if(v)return v;if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)return tg.initDataUnsafe.user.first_name;return host?'Игрок 1':'Игрок 2';}
+function mkRoom(){host=true;myN=gName();rc=String(Math.floor(1000+Math.random()*9000));document.getElementById('rct').textContent=rc;document.getElementById('lm').textContent='Создаём...';peer=new Peer(px+rc);peer.on('open',()=>show('s-wt'));peer.on('connection',c=>{conn=c;setC();});peer.on('error',()=>document.getElementById('lm').textContent='Ошибка сети, попробуй снова');}
+function jnRoom(){const c=document.getElementById('jc').value.trim();if(c.length!==4){document.getElementById('lm').textContent='Введи 4 цифры';return;}host=false;myN=gName();rc=c;document.getElementById('lm').textContent='Подключаемся...';peer=new Peer();peer.on('open',()=>{conn=peer.connect(px+c);setC();});peer.on('error',()=>document.getElementById('lm').textContent='Комната не найдена');}
+function setC(){conn.on('open',()=>snd({t:'hi',n:myN}));conn.on('data',onD);conn.on('close',()=>{alert('Второй игрок вышел');location.reload();});}
+const snd=o=>{if(conn&&conn.open)conn.send(o);};
+function onD(d){
+if(d.t==='hi'){ptN=d.n;document.getElementById('pn').textContent=(host?myN:ptN)+' ❤️ '+(host?ptN:myN);show('s-mn');vib('medium');}
+if(d.t==='go'){show(d.id);vib();}
+if(d.t==='cnt'){cnts[d.k]=d.v;document.querySelectorAll('[id^="'+d.k+'q"]').forEach(b=>b.classList.remove('on'));document.getElementById(d.k+'q'+d.v).classList.add('on');}
+if(d.t==='sc'){dk=d.dk;ci=0;rCard();show('s-cd');vib();}
+if(d.t==='fl'){document.getElementById('fc').classList.toggle('fl');vib('medium');}
+if(d.t==='nx'){ci=d.i;rCard();vib();}
+if(d.t==='td0'){tdMax=d.m;tdIdx=0;tdTurn=0;tdUi();show('s-td');vib();}
+if(d.t==='tdp'){tdShow(d.tp,d.tx);}
+if(d.t==='tdn'){tdIdx=d.i;tdTurn=d.tr;tdUi();vib();}
+if(d.t==='sb'){bd=d.dk;bi=0;bm=0;iBz();show('s-bz');vib();}
+if(d.t==='ba'){bpa=d.v;cBz();}
+if(d.t==='sq'){qd=d.dk;qi=0;qm=0;iQz();show('s-qz');vib();}
+if(d.t==='qa'){qpa=d.v;cQz();}
+if(d.t==='dr'){drawLine(d.x1*cv.width,d.y1*cv.height,d.x2*cv.width,d.y2*cv.height,d.c);}
+if(d.t==='cl'){cx.clearRect(0,0,cv.width,cv.height);}
+if(d.t==='sp'){runSpin(d.deg,d.txt);}
+}
+const sGo=id=>{show(id);snd({t:'go',id});vib();};
+const shf=a=>a.map(v=>({v,r:Math.random()})).sort((x,y)=>x.r-y.r).map(x=>x.v);
+const db={
+love:["Какой момент со мной ты вспоминаешь чаще всего и улыбаешься?","Что во мне привлекло тебя в самый первый раз?","Какая моя привычка кажется тебе самой милой?","Опиши наше идеальное свидание от утра до поздней ночи.","Какая песня у тебя ассоциируется со мной?","За что ты больше всего ценишь наши отношения?","Что я делаю такого, от чего у тебя сразу поднимается настроение?","Если бы мы могли телепортироваться в любое место вдвоём, куда бы мы попали?","Какой комплимент от меня запомнился тебе сильнее всего?","В какой момент ты поняла, что я для тебя особенный человек?","Какое маленькое совместное дело делает тебя по-настоящему счастливой?","Как выглядит наше идеальное воскресное утро?","Какой подарок или сюрприз от меня порадовал бы тебя больше всего?","Что нового ты хочешь попробовать сделать вместе в этом году?","Какое моё сообщение ты перечитывала несколько раз?","Если бы про нас сняли фильм, как бы он назывался?","Что ты чувствуешь, когда мы держимся за руки?","Какой запах или аромат напоминает тебе обо мне?","Какой наш общий вечер ты бы назвала самым уютным?","Что бы ты хотела слышать от меня чаще?","Какое моё качество делает тебя спокойнее рядом со мной?","Если бы мы написали книгу о нашей истории, с чего бы она называлась?","Какой мой поступок заставил тебя влюбиться ещё сильнее?","Что для тебя значит быть любимой мной?","Какая мелочь в моём поведении выдаёт, что я скучаю?","Где бы ты хотела встретить наш следующий важный праздник?","Какое время года лучше всего подходит нашей паре и почему?","Что ты подумала, когда увидела меня впервые?","Какой наш разговор затянулся до ночи и запомнился тебе навсегда?","Если бы ты могла подарить мне одну суперспособность, что бы это было?","Какой момент из нашей переписки ты бы распечатала на память?","Что в наших отношениях удивляет тебя в хорошем смысле?","Как я обычно выгляжу в твоих глазах, когда о чём-то увлечённо рассказываю?","Какое место в городе теперь навсегда связано со мной?","Что бы ты хотела сделать со мной под звёздным небом?","Какая фраза от меня действует на тебя лучше любого успокоительного?","Если бы мы уехали на выходные без телефонов, чем бы мы занялись?","Какой наш совместный снимок нравится тебе больше всего?","Что бы ты написала в любовном письме мне через 10 лет?","Какой маленький ритуал нашей пары ты бы никогда не хотела терять?","Что тебе нравится в том, как я о тебе забочусь?","Какую традицию для нас двоих ты бы хотела придумать?","Когда ты сильнее всего чувствуешь нашу эмоциональную связь?","Какой комплимент я тебе ещё не говорил, но ты бы хотела услышать?","Что в нашей паре делает нас непохожими на других?","Какой звук или мелодия мгновенно напоминают тебе о нас?","Если бы мы загадали одно желание на падающую звезду, каким бы оно было?","Что делает наши объятия особенными для тебя?","Какой мой взгляд ты запоминаешь лучше всего?","Почему именно мы с тобой так хорошо подходим друг другу?"],
+fun:["Если бы мы попали в фильм ужасов, кто бы выжил, а кто пошёл проверять шум?","Какой самый нелепый или смешной случай произошёл с нами?","Если бы мы открыли свой бизнес, что бы это было?","Кто из нас дольше выбирает фильм перед просмотром?","Что бы ты сделала первым делом, если бы мы поменялись телами на день?","Какой смайлик лучше всего описывает меня, когда я голодный или сонный?","На какую самую глупую вещь мы бы потратили часть миллиона долларов?","Какое прозвище ты бы мне придумала, если бы я был супергероем?","Кто из нас хуже ориентируется на местности без навигатора?","Какую песню мы бы спели дуэтом в караоке?","Что в моём поведении иногда вызывает у тебя неудержимый смех?","Какого необычного экзотического питомца мы бы завели?","Кто из нас чаще залипает в телефон перед сном?","Какой мем на 100% описывает нашу пару?","Какое блюдо мы бы точно испортили, если бы готовили его вместе?","Кто из нас чаще опаздывает и придумывает гениальные отмазки?","Если бы мы участвовали в реалити-шоу, в каком именно и дошли бы до финала?","Какую самую странную еду ты бы заставила меня попробовать?","Кто из нас быстрее сдастся, если мы поспорим, кто дольше не засмеётся?","Если бы обо мне сняли мультфильм, кто бы меня озвучивал?","Какую супербесполезную вещь мы бы обязательно купили в отпуске?","Кто из нас первым уснёт на скучном фильме?","Если бы мы попали на необитаемый остров, за что бы отвечал каждый из нас?","Какой мой танец или движение выглядит смешнее всего?","Кто из нас чаще забывает, зачем зашёл в комнату или открыл чат?","Если бы у нас была своя музыкальная группа, как бы она называлась?","Какое наказание в шуточном споре ты бы придумала для меня?","Кто из нас больше драматизирует, когда немного простудился?","Если бы мы могли на день стать животными, кем бы мы были?","Какой самый странный сон с моим участием тебе снился?","Кто из нас чаще говорит «мне нечего надеть» или «не знаю, что поесть»?","Если бы мы ограбили банк в кино, кто бы был мозгом операции, а кто всё уронил?","Какая моя фраза-паразит тебе уже передалась?","Кто из нас лучше бы справился с ролью воспитателя в детском саду?","Если бы мы устроили битву на подушках, кто бы победил?","Какой самый нелепый подарок ты можешь представить от меня?","Кто из нас быстрее потратит все деньги в торговом центре?","Если бы нам пришлось целый день говорить только цитатами из фильмов, кто бы проиграл?","Какую профессию из прошлого века ты бы мне выбрала?","Кто из нас чаще смеётся в самый неподходящий момент?","Если бы мы строили шалаш из одеял, кто бы был главным архитектором?","Какое блюдо ты бы назвала моим именем?","Кто из нас хуже скрывает эмоции на лице, когда что-то не нравится?","Если бы мы поехали в кругосветку на старом фургоне, что бы сломалось первым?","Какой смешной случай из детства ты мне ещё не рассказывала?","Кто из нас чаще нажимает «ещё 5 минут» на будильнике?","Если бы мы снимали тиктоки или рилсы, о чём бы был наш канал?","Какую самую глупую покупку ты совершала в своей жизни?","Кто из нас больше похож на кота по характеру?","Если бы мы попали в средневековье, кем бы мы там были?"],
+deep:["О чём ты мечтаешь, но редко рассказываешь другим?","Какой день в твоей жизни ты бы хотела прожить ещё раз?","Что для тебя означает настоящее доверие в отношениях?","Какой совет ты бы дала себе пятилетней давности?","Что помогает тебе справляться с грустью или сильной усталостью?","Каким ты видишь наше будущее через 3 года?","Есть ли у тебя мечта детства, которую мы могли бы исполнить вместе?","Что для тебя важнее всего в поддержке от любимого человека?","Какой страх ты бы хотела преодолеть?","Что делает тебя по-настоящему спокойной и защищённой?","Какую книгу или фильм ты бы посоветовала мне, чтобы лучше понять твой внутренний мир?","В чём мы с тобой похожи сильнее всего, а в чём идеально дополняем друг друга?","Какое качество в людях ты уважаешь больше всего?","Что для тебя значит слово «дом»?","За что ты благодарна сегодняшнему дню?","Какое правило в отношениях ты считаешь самым главным?","Что заставляет тебя чувствовать себя по-настоящему живой?","Какой жизненный урок дался тебе тяжелее всего, но сделал сильнее?","О чём ты чаще всего думаешь, когда остаёшься наедине с собой?","Что для тебя является признаком по-настоящему взрослой любви?","Какую цель ты ставишь перед собой на ближайший год?","Есть ли поступок, которым ты искренне гордишься?","Что может мгновенно вернуть тебе веру в лучшее в трудный день?","Каким человеком ты хочешь стать через 5 лет?","Что в твоём характере изменилось за последнее время?","Какие ценности ты бы хотела передать нашим будущим детям?","Что для тебя важнее: быть правой или сохранить гармонию?","Какой комплимент от близких для тебя самый ценный?","Чего тебе иногда не хватает в современном ритме жизни?","Как ты понимаешь, что полностью доверяешь человеку?","Какое воспоминание из детства греет тебя до сих пор?","Что для тебя означает выражение «быть на одной волне»?","Какие вещи в жизни ты считаешь пустой тратой времени?","Что бы ты сделала, если бы точно знала, что у тебя всё получится?","Как лучше всего тебя поддержать, когда у тебя нет настроения разговаривать?","Какую привычку ты бы хотела в себе выработать?","Что в людях способно сразу оттолкнуть тебя?","Какой момент в жизни заставил тебя пересмотреть свои взгляды?","Что для тебя значит свобода внутри отношений?","О чём ты никогда не жалеешь?","Какой идеальный баланс между работой, отдыхом и личной жизнью ты видишь?","Что тебе даёт энергию, когда силы на нуле?","Какую тайну о себе ты готова доверить только мне?","Что в наших разговорах помогает тебе лучше понять саму себя?","Какой самый мудрый совет ты когда-либо получала?","Что бы ты хотела изменить в мире, если бы могла?","Когда ты чувствуешь себя максимально уверенной?","Какое место на Земле кажется тебе местом силы?","Что для тебя значит быть счастливой прямо сейчас?","За что ты больше всего ценишь нашу встречу в этой жизни?"],
+hot:["Какая моя черта характера или внешности притягивает тебя сильнее всего?","О чём ты думаешь, когда долго смотришь на меня?","Какой наш поцелуй или объятие запомнились тебе больше всего?","Что в моём голосе или взгляде заставляет твоё сердце биться чаще?","Какой комплимент от меня вызывает у тебя мурашки?","Где бы ты хотела оказаться со мной наедине прямо сейчас?","Какая одежда или стиль мне идёт больше всего?","Что самое романтичное и страстное ты бы хотела сделать вместе?","Какое твоё тайное желание связано со мной?","Что тебя сильнее всего заводит в моём поведении?","Какой вечер вдвоём ты бы назвала идеальным от начала и до конца?","Что ты любишь во мне больше всего, но стесняешься говорить вслух?","Какой запах ассоциируется у тебя со мной?","Какое прикосновение нравится тебе больше всего?","О чём ты мечтаешь, когда мы крепко обнимаемся?","Что бы ты прошептала мне на ухо прямо сейчас?","Какой наш момент был самым волнующим для тебя?","Что в моём характере кажется тебе самым притягательным?","Какую фантазию о нашем совместном вечере ты бы хотела воплотить?","Что тебя быстрее всего настраивает на романтический лад?","Какой мой жест кажется тебе самым нежным?","Если бы мы остались одни в красивом отеле на выходные, с чего бы всё началось?","Что тебе нравится в том, как я на тебя смотрю?","Какое слово или обращение от меня действует на тебя сильнее всего?","В какой обстановке ты чувствуешь максимальное притяжение между нами?","Какой сюрприз вечером заставил бы тебя потерять голову?","Что в моей внешности ты заметила самым первым?","Какое воспоминание о нас заставляет тебя краснеть или улыбаться?","Что бы ты хотела, чтобы я сделал при нашей следующей встрече?","Какая музыка идеально подходит для нашего романтического вечера?","Что для тебя самое важное в физической близости?","Какой мой поступок показался тебе невероятно мужественным или красивым?","О чём ты думаешь, когда мы долго не видимся?","Какое место для поцелуя кажется тебе самым неожиданным и приятным?","Что в нашей переписке вечером заставляет тебя улыбаться в экран?","Какой сценарий свидания для тебя самый волнующий?","Что бы ты выбрала: долгие медленные объятия или страстный поцелуй?","Какая деталь в моём образе сводит тебя с ума?","Что бы ты хотела попробовать со мной, чего мы ещё не делали?","Как ты понимаешь, что между нами летит искра?","Какое сообщение от меня способно мгновенно изменить твои планы на вечер?","Что тебе больше всего нравится в наших ночных разговорах?","Какой комплимент моей внешности ты бы сделала прямо сейчас?","Где бы ты хотела встретить рассвет вдвоём?","Что в моей улыбке тебя покоряет?","Какой наш совместный танец или момент близости был лучшим?","О чём ты стесняешься попросить меня, но очень хочешь?","Что для тебя значит идеальная химия между двумя людьми?","Какой вечер ты бы хотела повторить снова и снова?","Если бы между нами сейчас не было расстояния, что бы ты сделала в первую секунду?"]
+};
+const cn={love:'Романтика 💞',fun:'Весёлые 😂',deep:'По душам 🌙',hot:'Секреты ✨'};
+let dk=new Array(),ci=0;
+function sCards(c){
+let raw=c==='all'?shf([...db.love.map(t=>({t,c:cn.love})),...db.fun.map(t=>({t,c:cn.fun})),...db.deep.map(t=>({t,c:cn.deep})),...db.hot.map(t=>({t,c:cn.hot}))]):shf(db[c].map(t=>({t,c:cn[c]})));
+dk=raw.slice(0,cnts.c);ci=0;rCard();show('s-cd');snd({t:'sc',dk});vib();
+}
+function rCard(){document.getElementById('fc').classList.remove('fl');document.getElementById('cp').textContent=(ci+1)+' / '+dk.length;setTimeout(()=>{document.getElementById('ctg').textContent=dk[ci].c;document.getElementById('ctx').textContent=dk[ci].t;},160);}
+const sFlip=()=>{document.getElementById('fc').classList.toggle('fl');snd({t:'fl'});vib('medium');};
+const sNext=()=>{ci=(ci+1)%dk.length;rCard();snd({t:'nx',i:ci});vib();};
+const truths=["Какая первая мысль возникла у тебя при нашей встрече?","Есть ли что-то, в чём ты стеснялась мне признаться?","Какую мою черту ты считаешь самой привлекательной?","О чём ты думала перед сном вчера вечером?","Какое наше воспоминание ты бы сохранила навсегда?","Что в нашей переписке заставляет тебя улыбаться чаще всего?","Какой самый смелый поступок ты хочешь совершить вместе со мной?","Что бы ты сделала, если бы я прямо сейчас стоял у твоей двери?","Когда ты в последний раз сильно ревновала меня?","Какой мой поступок удивил тебя больше всего?","Чего тебе сейчас не хватает больше всего?","Какая моя фотография нравится тебе больше других?","О каком совместном путешествии ты мечтаешь?","Что в тебе самой нравится тебе больше всего?","Какой самый безумный поступок ты совершала?","Что бы ты изменила в нашем первом свидании?","Какое моё слово или фраза греет тебе душу?","О чём ты боишься спросить меня напрямую?"];
+const dares=["Отправь мне прямо сейчас голосовое с самым нежным пожеланием ❤️","Пришли своё селфи прямо сейчас без подготовки и фильтров 📸","Придумай для меня новое ласковое прозвище и напиши в чат 💬","Отправь трек, который сейчас идеально описывает твоё настроение 🎵","Пообещай мне одно желание, которое я загадаю при встрече 👑","Опиши меня тремя нестандартными словами в переписке ✨","Напиши в чат 5 вещей, которые тебе во мне нравятся 💌","Запиши кружочек в Telegram с самой милой улыбкой 😊","Нарисуй для меня сердечко на нашем общем холсте 🎨","Скажи или напиши мне комплимент, который ещё ни разу не говорил(а) 🌸","Придумай план нашего следующего свидания за 30 секунд 🗓️","Отправь самый последний снимок из своей галереи (если не секрет) 📱","Поставь на заставку или в статус смайлик, который выберет партнёр 💫","Расскажи смешную историю из детства в голосовом сообщении 🎙️","Сделай скриншот нашей переписки в самый милый момент 🤍","Напиши признание из 4 слов, начинающихся на любые буквы 🔥","Запиши видео, как ты посылаешь воздушный поцелуй 😘","Выбери для нас фильм на следующий совместный вечер 🎬"];
+let tdIdx=0,tdMax=10,tdTurn=0;
+function sTdStart(){tdMax=cnts.t;tdIdx=0;tdTurn=0;tdUi();show('s-td');snd({t:'td0',m:tdMax});vib();}
+function tdUi(){const p1=host?myN:ptN,p2=host?ptN:myN;document.getElementById('tdp').textContent=(tdIdx+1)+' / '+tdMax;document.getElementById('td-turn').textContent='Ход: '+(tdTurn===0?p1:p2);document.getElementById('td-txt').textContent='Выбирайте: Правда или Действие?';document.getElementById('td-btns').style.display='flex';document.getElementById('td-nxt').style.display='none';}
+function sTdPick(tp){if(tp==='rand')tp=Math.random()<.5?'truth':'dare';const arr=tp==='truth'?truths:dares;const tx=arr[Math.floor(Math.random()*arr.length)];tdShow(tp,tx);snd({t:'tdp',tp,tx});vib('medium');}
+function tdShow(tp,tx){document.getElementById('td-turn').textContent=tp==='truth'?'🤫 ПРАВДА':'⚡ ДЕЙСТВИЕ';document.getElementById('td-txt').textContent=tx;document.getElementById('td-btns').style.display='none';document.getElementById('td-nxt').style.display='block';}
+function sTdNext(){tdIdx++;if(tdIdx>=tdMax){sGo('s-mn');return;}tdTurn=1-tdTurn;tdUi();snd({t:'tdn',i:tdIdx,tr:tdTurn});vib();}
+const bList=["Кто чаще первым пишет утром?","Кто дольше собирается перед выходом?","Кто более ревнивый?","Кто чаще говорит «я люблю тебя»?","Кто лучше готовит?","Кто первым идёт мириться после спора?","Кто больше любит обниматься?","Кто чаще засыпает под фильм?","Кто более романтичный?","Кто чаще теряет вещи?","Кто лучше помнит важные даты?","Кто больше любит сладкое?","Кто чаще смеётся над своими шутками?","Кто более упрямый?","Кто чаще придумывает идеи для прогулок?","Кто дольше сидит в телефоне перед сном?","Кто быстрее тратит деньги?","Кто чаще мёрзнет?","Кто лучше водит или ориентируется в городе?","Кто чаще делает комплименты?","Кто сильнее скучает на расстоянии?","Кто более эмоциональный?","Кто чаще предлагает заказать вкусняшки?","Кто лучше хранит секреты?"];
+let bd=new Array(),bi=0,bm=0,bma=null,bpa=null;
+function sBlitz(){bd=shf(bList).slice(0,cnts.b);bi=0;bm=0;iBz();show('s-bz');snd({t:'sb',dk:bd});vib();}
+function iBz(){document.getElementById('bp1').textContent=host?myN:ptN;document.getElementById('bp2').textContent=host?ptN:myN;document.getElementById('bpl').style.display='flex';document.getElementById('brs').style.display='none';uBz();}
+function uBz(){bma=null;bpa=null;document.querySelectorAll('#s-bz .ch').forEach(b=>b.classList.remove('pk'));document.getElementById('bw').textContent='';document.getElementById('bp').textContent=(bi+1)+' / '+bd.length;document.getElementById('bq').textContent=bd[bi];}
+function pBlitz(v){if(bma)return;bma=v;document.getElementById('b'+v).classList.add('pk');document.getElementById('bw').textContent=bpa?'':'Ждём ответ второго игрока...';snd({t:'ba',v});vib('medium');cBz();}
+function cBz(){if(!bma||!bpa)return;const ok=bma===bpa;if(ok)bm++;document.getElementById('bw').textContent=ok?'Совпало! Мыслите одинаково ❤️':'Мнения разделились 😄';setTimeout(()=>{bi++;if(bi<bd.length)uBz();else{document.getElementById('bpl').style.display='none';document.getElementById('brs').style.display='block';document.getElementById('btl').textContent='Совпадение: '+Math.round(bm/bd.length*100)+'%';document.getElementById('bst').textContent='Вы ответили одинаково на '+bm+' из '+bd.length+' вопросов!';}} ,1100);}
+const qList=[
+{q:"Идеальный вечер выходного дня вдвоём:",o:["Кино под пледом и вкусная еда","Долгая ночная прогулка","Встреча с друзьями","Поездка за город"]},
+{q:"Какой сюрприз порадует сильнее всего?",o:["Тёплое сообщение без повода","Совместное путешествие","Ужин при свечах","Милый подарок"]},
+{q:"Что в отношениях на первом месте?",o:["Доверие и честность","Умение смеяться вместе","Постоянная поддержка","Страсть и романтика"]},
+{q:"Если пошёл дождь во время прогулки:",o:["Побежим в уютную кофейню","Будем гулять под дождём","Вызовем такси домой","Купим один зонт на двоих"]},
+{q:"Лучший способ помириться после спора:",o:["Крепко обняться","Спокойно всё обсудить","Перевести в шутку","Заказать вкусняшки"]},
+{q:"Лучший жанр фильма для вечера:",o:["Комедия","Мелодрама","Фантастика","Триллер"]},
+{q:"Идеальный отпуск мечты:",o:["У океана","В красивом городе","В домике в горах","Активный тур"]},
+{q:"Что важнее в переписке на расстоянии?",o:["Голосовые и кружочки","Доброе утро и спокойной ночи","Мемы и видео","Разговоры по душам"]},
+{q:"Какой напиток лучше всего для уютного вечера?",o:["Какао или горячий шоколад","Ароматный чай","Кофе","Лимонад или сок"]},
+{q:"Идеальное время суток для свидания:",o:["Раннее утро","Солнечный день","Закат","Поздний вечер и ночь"]},
+{q:"Какой питомец лучше подойдёт вашей паре?",o:["Милый котик","Верный пёс","Кролик или хомячок","Пока без питомцев"]},
+{q:"Что лучше всего поднимает настроение?",o:["Объятия","Вкусная еда","Любимая музыка","Смешные мемы"]},
+{q:"Какой подарок лучше на праздник?",o:["Впечатления и эмоции","Нужная практичная вещь","Сделанный своими руками","Сюрприз-загадка"]},
+{q:"Как лучше провести утро воскресенья?",o:["Поваляться в постели подольше","Приготовить вкусный завтрак","Пойти на пробежку или прогулку","Поехать за город"]}
+];
+let qd=new Array(),qi=0,qm=0,qma=null,qpa=null;
+function sQuiz(){qd=shf(qList).slice(0,cnts.q);qi=0;qm=0;iQz();show('s-qz');snd({t:'sq',dk:qd});vib();}
+function iQz(){document.getElementById('qpl').style.display='flex';document.getElementById('qrs').style.display='none';rQz();}
+function rQz(){qma=null;qpa=null;document.getElementById('qw').textContent='';const it=qd[qi];document.getElementById('qp').textContent=(qi+1)+' / '+qd.length;document.getElementById('qq').textContent=it.q;const bx=document.getElementById('qo');bx.innerHTML='';it.o.forEach((t,i)=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=()=>pQz(i);bx.appendChild(b);});}
+function pQz(i){if(qma!==null)return;qma=i;document.querySelectorAll('#qo .op')[i].style.borderColor='#ff4d79';document.getElementById('qw').textContent=qpa!==null?'':'Ждём выбор второго игрока...';snd({t:'qa',v:i});vib('medium');cQz();}
+function cQz(){if(qma===null||qpa===null)return;const bs=document.querySelectorAll('#qo .op'),ok=qma===qpa;if(ok){qm++;bs[qma].classList.add('ok');}else{bs[qma].classList.add('ok');bs[qpa].classList.add('bd');}document.getElementById('qw').textContent=ok?'Вы выбрали одинаковый вариант! ❤️':'Вы выбрали разные варианты ✨';setTimeout(()=>{qi++;if(qi<qd.length)rQz();else{document.getElementById('qpl').style.display='none';document.getElementById('qrs').style.display='block';document.getElementById('qtl').textContent='Совместимость: '+Math.round(qm/qd.length*100)+'%';document.getElementById('qst').textContent='Ваши вкусы совпали в '+qm+' из '+qd.length+' вопросов!';}} ,1250);}
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let dCol='#ff4d79',drw=false,lx=0,ly=0;
+function rsCv(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;}
+function drawLine(x1,y1,x2,y2,c){cx.strokeStyle=c;cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();}
+function sDraw(){sGo('s-dr');}
+function sClear(){cx.clearRect(0,0,cv.width,cv.height);snd({t:'cl'});vib();}
+cv.addEventListener('pointerdown',e=>{drw=true;const r=cv.getBoundingClientRect();lx=e.clientX-r.left;ly=e.clientY-r.top;});
+cv.addEventListener('pointermove',e=>{if(!drw)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;drawLine(lx,ly,x,y,dCol);snd({t:'dr',x1:lx/cv.width,y1:ly/cv.height,x2:x/cv.width,y2:y/cv.height,c:dCol});lx=x;ly=y;});
+window.addEventListener('pointerup',()=>drw=false);
+const wIdeas=["Ужин при свечах вдвоём 🕯️","Совместный просмотр фильма под пледом 🎬","Ночная прогулка за ручку 🌙","Заказать любимые вкусняшки 🍕","Сыграть в «Правда или Действие» 5 раз подряд 🔥","Нарисовать портрет друг друга на общем холсте 🎨","Записать друг другу длинное нежное голосовое 🎙️","Исполнить одно любое желание победителя 👑"];
+let curDeg=0,spinning=false;
+function sWheel(){sGo('s-wh');}
+function sSpin(){if(spinning)return;const deg=curDeg+1440+Math.floor(Math.random()*360);const txt=wIdeas[Math.floor(Math.random()*wIdeas.length)];runSpin(deg,txt);snd({t:'sp',deg,txt});}
+function runSpin(deg,txt){spinning=true;curDeg=deg;document.getElementById('wbtn').disabled=true;document.getElementById('whl').style.transform='rotate('+deg+'deg)';document.getElementById('wres').textContent='Колесо крутится... ✨';vib('medium');setTimeout(()=>{spinning=false;document.getElementById('wbtn').disabled=false;document.getElementById('wres').textContent=txt;vib('heavy');},3250);}
+</script>
+</body>
+</html>
